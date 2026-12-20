@@ -26,7 +26,7 @@ To observe recovery with the real local model, run with a fresh ID, watch `event
 npm start -- sample-night --overnight
 ```
 
-Overnight mode performs seven passes spaced one hour apart, with the first pass starting immediately. Keep the host awake. It saves a report per pass and copies the final pass to the run directory. Completed passes are skipped on restart. A pass that was interrupted resumes from its own checkpoint. Waiting for the next pass starts again if the process exits during the wait. Overnight mode on the demo host requires NVIDIA telemetry via `nvidia-smi`; it checks trailing CPU, GPU memory and GPU compute averages and stops if the host exceeds the configured threshold or telemetry fails.
+Overnight mode performs seven passes spaced one hour apart, with the first pass starting immediately. Keep the host awake. An unchanged scan reuses the last report and consumes zero model tokens. The final report records completed monitoring passes. Completed passes are skipped on restart. A pass that was interrupted resumes from its own checkpoint. Waiting for the next pass starts again if the process exits during the wait. Overnight mode on the demo host requires NVIDIA telemetry via `nvidia-smi`. It checks trailing CPU, GPU memory and GPU compute averages and stops if the host reaches the 90% threshold or telemetry fails.
 
 ## Agent tracing
 

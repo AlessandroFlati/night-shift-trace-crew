@@ -135,12 +135,27 @@ async function main() {
       for (let hour = 0; hour <= 6; hour++) {
         const cycle = join(root, `hour-${hour}`);
         mkdirSync(cycle, { recursive: true });
-        if (hour && !existsSync(join(cycle, 'checkpoint.json'))) await delay(3_600_000);
         const cycleId = `${id}-${hour}`;
-        await run(cycleId, cycle, (event, fields) => log(event, { ...fields, cycle: hour }));
+        const cycleLog: Log = (event, fields) => log(event, { ...fields, cycle: hour });
+        const report = join(cycle, 'morning-report.md');
+        if (existsSync(report)) continue;
+        if (hour && !existsSync(join(cycle, 'checkpoint.json'))) {
+          await delay(3_600_000);
+          const previous = join(root, `hour-${hour - 1}`);
+          const findings = toolSpan('check_for_changes', cycleLog, () => JSON.stringify(scan(join(import.meta.dirname, '..', 'sample')), null, 2));
+          if (findings === readFileSync(join(previous, 'findings.json'), 'utf8')) {
+            atomicWrite(join(cycle, 'findings.json'), findings);
+            atomicWrite(report, readFileSync(join(previous, 'morning-report.md'), 'utf8'));
+            cycleLog('run.unchanged', { runId: cycleId, modelCalls: 0 });
+            if (process.env.SENTRY_DSN) cycleLog('sentry.flush', { drained: await flushTracing() });
+            continue;
+          }
+        }
+        await run(cycleId, cycle, cycleLog);
         if (process.env.SENTRY_DSN) log('sentry.flush', { drained: await flushTracing(), cycle: hour });
       }
-      atomicWrite(join(root, 'morning-report.md'), readFileSync(join(root, 'hour-6', 'morning-report.md'), 'utf8'));
+      const report = readFileSync(join(root, 'hour-6', 'morning-report.md'), 'utf8');
+      atomicWrite(join(root, 'morning-report.md'), report + `\n## Overnight monitoring\n\nSeven passes completed by ${new Date().toISOString()}. See events.jsonl for scan times and unchanged passes.\n`);
       log('overnight.completed');
     } else {
       await run(id, root, log);
