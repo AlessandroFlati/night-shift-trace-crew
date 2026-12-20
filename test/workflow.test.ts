@@ -37,6 +37,10 @@ test('kills a real process during Reporter and resumes without rerunning Scanner
         releaseReporter();
         return;
       }
+      if (agentCalls.length === 3) {
+        response.writeHead(503).end('Synthetic provider outage');
+        return;
+      }
       response.setHeader('content-type', 'application/json');
       response.end(JSON.stringify({
         message: { content: JSON.stringify({ summary: output }) }, model: 'qwen3:4b',
@@ -74,19 +78,21 @@ test('kills a real process during Reporter and resumes without rerunning Scanner
     assert.deepEqual(checkpoint.checkpoint.nextNodeIds, ['brief']);
     const resumed = start();
     assert.deepEqual(await once(resumed, 'exit'), [0, null]);
-    assert.deepEqual(agentCalls, ['Scanner', 'Reporter', 'Reporter']);
+    assert.deepEqual(agentCalls, ['Scanner', 'Reporter', 'Reporter', 'Reporter']);
     const events = readFileSync(join(path, 'events.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
     assert.equal(events.filter(event => event.event === 'tool.start' && event.tool === 'scan_repository').length, 1);
     assert.ok(events.some(event => event.event === 'run.resumed' && event.next[0] === 'brief'));
     assert.match(readFileSync(join(path, 'morning-report.md'), 'utf8'), /preview\.ts:3/);
     assert.deepEqual(await once(start(), 'exit'), [0, null]);
-    assert.equal(agentCalls.length, 3);
+    assert.equal(agentCalls.length, 4);
     const wire = envelopes.join('\n');
     assert.match(wire, /gen_ai\.invoke_agent/);
     assert.match(wire, /gen_ai\.chat/);
     assert.match(wire, /gen_ai\.execute_tool/);
     assert.match(wire, /"gen_ai\.usage\.input_tokens":\{"value":21/);
     assert.match(wire, /"gen_ai\.usage\.output_tokens":\{"value":12/);
+    assert.match(wire, /ollama_call_failed/);
+    assert.ok(!wire.includes('Synthetic provider outage'));
     assert.ok(!wire.includes(output));
     assert.ok(!wire.includes('morning briefing'));
     assert.ok(!wire.includes('preview.ts'));

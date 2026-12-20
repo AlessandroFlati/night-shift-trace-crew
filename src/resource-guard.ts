@@ -19,6 +19,7 @@ export function guardResources(log: Log, stop: (reason: string) => void) {
   let intervals: Interval[] = [];
   let busy = false;
   let disposed = false;
+  let windowReported = false;
   let lastValid = performance.now();
   const timer = setInterval(async () => {
     if (busy) return;
@@ -53,12 +54,18 @@ export function guardResources(log: Log, stop: (reason: string) => void) {
       const cutoff = time - windowMs;
       intervals = intervals.filter(interval => interval.end > cutoff);
       if (intervals[0].start > cutoff) return;
+      const averages: Record<string, number> = {};
       for (const metric of Object.keys(values)) {
         const average = intervals.reduce((sum, interval) => sum + (interval.end - Math.max(cutoff, interval.start)) * interval.values[metric], 0) / windowMs;
+        averages[metric] = average;
         if (average < 90) continue;
         log('resources.breach', { metric, average, peak: Math.max(...intervals.map(interval => interval.values[metric])), action: 'stop', restart: 'resume same run ID after headroom recovers' });
         stop('sustained_resource_breach');
         break;
+      }
+      if (!windowReported) {
+        log('resources.first_complete_window', { seconds: windowMs / 1_000, averages });
+        windowReported = true;
       }
     } catch {
       previous = undefined;
