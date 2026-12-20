@@ -42,7 +42,7 @@ export function guardResources(log: Log, stop: (reason: string) => void) {
         cpu: 100 * (1 - (current.idle - prior.idle) / (current.total - prior.total)),
       };
       for (const row of stdout.trim().split(/\r?\n/)) {
-        const [index, used, total, compute] = row.split(',').map(value => value.trim() ? Number(value) : NaN);
+        const [index, used, total, compute] = row.split(',').map(value => value.trim() ? Number(value) : Number.NaN);
         if (!Number.isInteger(index) || !Number.isFinite(total) || total <= 0) throw new Error('Invalid GPU row');
         values[`gpu${index}.memory`] = used / total * 100;
         values[`gpu${index}.compute`] = compute;

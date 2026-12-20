@@ -44,7 +44,7 @@ export function scan(root: string, now = Date.now()): Finding[] {
         add('flaky', 'Reproduce repeated failures, then isolate clock, seed or concurrency before changing assertions.');
       }
       if (extname(file) !== '.md') continue;
-      for (const match of line.matchAll(/\[[^\]\n]+\]\(([^\s)#?]+)(?:[#?][^\s)]*)?\)/g)) {
+      for (const match of line.matchAll(/\[[^[\]\n]+\]\(([^\s[)#?]+)(?:[#?][^\s[)]*)?\)/g)) {
         const target = match[1];
         if (/^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(target)) continue;
         const destination = resolve(dirname(path), target);
