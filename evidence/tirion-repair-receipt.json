@@ -1,0 +1,9 @@
+{
+  "issue": "AaKWs4JX_xx2wt1-Q8ta",
+  "rule": "typescript:S7773",
+  "tirionSession": "sess_de0a30eeb8fadd8c",
+  "workerStatus": "completed",
+  "assertionsPassed": 3,
+  "state": "ready_for_human_review",
+  "sonarReanalysis": "pending"
+}

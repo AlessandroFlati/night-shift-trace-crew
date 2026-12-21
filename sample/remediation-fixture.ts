@@ -1,3 +1,3 @@
 export function parsePendingCount(value: string): number {
-  return value.trim() ? Number(value) : NaN;
+  return value.trim() ? Number(value) : Number.NaN;
 }

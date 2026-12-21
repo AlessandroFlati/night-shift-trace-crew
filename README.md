@@ -41,3 +41,13 @@ In Sentry, open **Dashboards → AI Agents**, then capture the Scanner and Repor
 - [Sentry Node manual agent instrumentation](https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/manual-instrumentation/) for span names and token attributes.
 
 Tirion with local Ollama created the synthetic repository README and implemented the initial scanner. The scanner was subsequently reviewed and corrected for path handling, date-only markers and file eligibility.
+
+## Sonar-guided repair preview
+
+This evidence branch adds an optional Omega workflow for the synthetic remediation fixture. It reads one open SonarQube Cloud issue from a pull request, accepts only the fixture's allowlisted `S7773` issue, delegates the edit to offline Tirion, and runs three assertions before depositing a review candidate under `runs/`. The original file stays in place. A human can inspect the candidate and request a new PR analysis.
+
+With offline local Ollama configured in Tirion, set `TIRION_EXE` and `TIRION_SETTINGS_PATH` to your installed CLI and local profile. Run `node src/repair-preview.ts <pr-number>` while the eligible fixture issue is open. The preview is a separate smoke from the six-hour run on main. The PR receipt records the original issue, worker session and verification result.
+
+The project also used Codex for workflow integration, validation, tracing, evidence preparation and review.
+
+The [runtime receipt](evidence/runtime-receipt.json) preserves the actual six-hour and pull-the-plug event timestamps for the pinned main revision. The [paired Sentry receipt](evidence/sentry-paired-evidence.json) lists all ten model-run measurements, trace IDs, token counts and normalized report digests.

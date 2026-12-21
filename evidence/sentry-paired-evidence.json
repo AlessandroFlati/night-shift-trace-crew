@@ -1,0 +1,317 @@
+﻿{
+    "verifiedAt":  "2026-12-21T03:46:54.2216165+00:00",
+    "pairs":  [
+                  {
+                      "pair":  1,
+                      "coldReporterMs":  6980.48,
+                      "warmReporterMs":  4890.76,
+                      "deltaMs":  2089.72,
+                      "coldLoadMs":  2459,
+                      "warmLoadMs":  3,
+                      "reportMatch":  true,
+                      "tokenMatch":  true
+                  },
+                  {
+                      "pair":  2,
+                      "coldReporterMs":  7025.95,
+                      "warmReporterMs":  4843.64,
+                      "deltaMs":  2182.31,
+                      "coldLoadMs":  2116,
+                      "warmLoadMs":  4,
+                      "reportMatch":  true,
+                      "tokenMatch":  true
+                  },
+                  {
+                      "pair":  3,
+                      "coldReporterMs":  7476.68,
+                      "warmReporterMs":  4469.48,
+                      "deltaMs":  3007.20,
+                      "coldLoadMs":  2379,
+                      "warmLoadMs":  3,
+                      "reportMatch":  true,
+                      "tokenMatch":  true
+                  },
+                  {
+                      "pair":  4,
+                      "coldReporterMs":  7004.00,
+                      "warmReporterMs":  4655.51,
+                      "deltaMs":  2348.49,
+                      "coldLoadMs":  2168,
+                      "warmLoadMs":  2,
+                      "reportMatch":  true,
+                      "tokenMatch":  true
+                  },
+                  {
+                      "pair":  5,
+                      "coldReporterMs":  6600.62,
+                      "warmReporterMs":  4772.09,
+                      "deltaMs":  1828.53,
+                      "coldLoadMs":  2144,
+                      "warmLoadMs":  3,
+                      "reportMatch":  true,
+                      "tokenMatch":  true
+                  }
+              ],
+    "runs":  [
+                 {
+                     "pair":  1,
+                     "mode":  "cold",
+                     "runId":  "evidence-paired-1-cold",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  6980.48,
+                                        "ollamaLoadMs":  2459,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "630d2874377044b6b41ece90d451b224",
+                                        "span":  "91e301f6ca3508df"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4886.93,
+                                        "ollamaLoadMs":  2054,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "630d2874377044b6b41ece90d451b224",
+                                        "span":  "acd06377e64fc1af"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  1,
+                     "mode":  "warm",
+                     "runId":  "evidence-paired-1-warm",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  4890.76,
+                                        "ollamaLoadMs":  3,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "e3f67835430d48ef9e6ec043f44cc655",
+                                        "span":  "8dbf9b64bbc20748"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4678.15,
+                                        "ollamaLoadMs":  1802,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "e3f67835430d48ef9e6ec043f44cc655",
+                                        "span":  "a03e3c0ce555bafc"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  2,
+                     "mode":  "warm",
+                     "runId":  "evidence-paired-2-warm",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  4843.64,
+                                        "ollamaLoadMs":  4,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "d9ff56d5e8434eef9392f7de9fe0b928",
+                                        "span":  "a14e5d3acfe8447e"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  5007.70,
+                                        "ollamaLoadMs":  2051,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "d9ff56d5e8434eef9392f7de9fe0b928",
+                                        "span":  "a0f718a615e8c0d1"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  2,
+                     "mode":  "cold",
+                     "runId":  "evidence-paired-2-cold",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  7025.95,
+                                        "ollamaLoadMs":  2116,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "b2a2353eb9a74cc6aba70253ea5f88c4",
+                                        "span":  "83cdf427c4828d99"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  5426.94,
+                                        "ollamaLoadMs":  2556,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "b2a2353eb9a74cc6aba70253ea5f88c4",
+                                        "span":  "b4a593e7cf642172"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  3,
+                     "mode":  "cold",
+                     "runId":  "evidence-paired-3-cold",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  7476.68,
+                                        "ollamaLoadMs":  2379,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "a44f85fecd9a499380eefe91aaaaf91e",
+                                        "span":  "adf209ade5689315"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4695.55,
+                                        "ollamaLoadMs":  2051,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "a44f85fecd9a499380eefe91aaaaf91e",
+                                        "span":  "b5e6562774b79889"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  3,
+                     "mode":  "warm",
+                     "runId":  "evidence-paired-3-warm",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  4469.48,
+                                        "ollamaLoadMs":  3,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "900d61dd10f2457eb2687ef16fce7aec",
+                                        "span":  "9f25ed3486247801"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  5424.27,
+                                        "ollamaLoadMs":  2557,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "900d61dd10f2457eb2687ef16fce7aec",
+                                        "span":  "9e285bedd5cb1a93"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  4,
+                     "mode":  "warm",
+                     "runId":  "evidence-paired-4-warm",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  4655.51,
+                                        "ollamaLoadMs":  2,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "e59f7af09ab74a979e8e17aed3a4febe",
+                                        "span":  "b30f6bc0442d7f40"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4930.08,
+                                        "ollamaLoadMs":  2054,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "e59f7af09ab74a979e8e17aed3a4febe",
+                                        "span":  "b78e3332261841fa"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  4,
+                     "mode":  "cold",
+                     "runId":  "evidence-paired-4-cold",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  7004.00,
+                                        "ollamaLoadMs":  2168,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "e20768086ec94c6fa18220a1f88e603c",
+                                        "span":  "be2d71c2bcb1a17e"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4480.94,
+                                        "ollamaLoadMs":  1796,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "e20768086ec94c6fa18220a1f88e603c",
+                                        "span":  "8db587fa7f4056b8"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  5,
+                     "mode":  "cold",
+                     "runId":  "evidence-paired-5-cold",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  6600.62,
+                                        "ollamaLoadMs":  2144,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "f2b9ebd1c2644821a2357b8061e8a886",
+                                        "span":  "8248320ab28c1adc"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4972.45,
+                                        "ollamaLoadMs":  2053,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "f2b9ebd1c2644821a2357b8061e8a886",
+                                        "span":  "a382f783f949c6b5"
+                                    }
+                                ]
+                 },
+                 {
+                     "pair":  5,
+                     "mode":  "warm",
+                     "runId":  "evidence-paired-5-warm",
+                     "reportContentSha256":  "16041094b42c0d18a1061ac1b493ff99d5bd6d0bd5c9222121fbb2ffe2d781a8",
+                     "models":  [
+                                    {
+                                        "agent":  "Reporter",
+                                        "cloudMs":  4772.09,
+                                        "ollamaLoadMs":  3,
+                                        "inputTokens":  112,
+                                        "outputTokens":  61,
+                                        "trace":  "ad871e657597474184fc18e24216dfbc",
+                                        "span":  "bc7d1535b5732e5e"
+                                    },
+                                    {
+                                        "agent":  "Scanner",
+                                        "cloudMs":  4415.09,
+                                        "ollamaLoadMs":  1800,
+                                        "inputTokens":  69,
+                                        "outputTokens":  36,
+                                        "trace":  "ad871e657597474184fc18e24216dfbc",
+                                        "span":  "ac64fec111e9dbe5"
+                                    }
+                                ]
+                 }
+             ]
+}
