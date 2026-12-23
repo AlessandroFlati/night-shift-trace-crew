@@ -1,0 +1,160 @@
+﻿{
+    "commit":  "4d9a83a48e94cf70018d649a1a92f3c911963ed8",
+    "overnight":  {
+                      "exitCode":  0,
+                      "completedAt":  "2026-12-21T02:08:52.558Z",
+                      "resumedAt":  "2026-12-20T20:08:51.814Z",
+                      "seconds":  21600.744,
+                      "events":  [
+                                     {
+                                         "at":  "2026-12-20T11:56:22.379Z",
+                                         "event":  "overnight.started",
+                                         "cycle":  null,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  null
+                                     },
+                                     {
+                                         "at":  "2026-12-20T11:56:34.880Z",
+                                         "event":  "run.completed",
+                                         "cycle":  0,
+                                         "reason":  null,
+                                         "findings":  5,
+                                         "modelCalls":  null
+                                     },
+                                     {
+                                         "at":  "2026-12-20T12:45:25.047Z",
+                                         "event":  "overnight.stopped",
+                                         "cycle":  null,
+                                         "reason":  "resource_telemetry_failed",
+                                         "findings":  null,
+                                         "modelCalls":  null
+                                     },
+                                     {
+                                         "at":  "2026-12-20T20:08:51.814Z",
+                                         "event":  "overnight.started",
+                                         "cycle":  null,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  null
+                                     },
+                                     {
+                                         "at":  "2026-12-20T21:08:51.876Z",
+                                         "event":  "run.unchanged",
+                                         "cycle":  1,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  0
+                                     },
+                                     {
+                                         "at":  "2026-12-20T22:08:52.059Z",
+                                         "event":  "run.unchanged",
+                                         "cycle":  2,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  0
+                                     },
+                                     {
+                                         "at":  "2026-12-20T23:08:52.187Z",
+                                         "event":  "run.unchanged",
+                                         "cycle":  3,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  0
+                                     },
+                                     {
+                                         "at":  "2026-12-21T00:08:52.305Z",
+                                         "event":  "run.unchanged",
+                                         "cycle":  4,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  0
+                                     },
+                                     {
+                                         "at":  "2026-12-21T01:08:52.394Z",
+                                         "event":  "run.unchanged",
+                                         "cycle":  5,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  0
+                                     },
+                                     {
+                                         "at":  "2026-12-21T02:08:52.481Z",
+                                         "event":  "run.unchanged",
+                                         "cycle":  6,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  0
+                                     },
+                                     {
+                                         "at":  "2026-12-21T02:08:52.558Z",
+                                         "event":  "overnight.completed",
+                                         "cycle":  null,
+                                         "reason":  null,
+                                         "findings":  null,
+                                         "modelCalls":  null
+                                     }
+                                 ]
+                  },
+    "pullThePlug":  [
+                        {
+                            "at":  "2026-12-20T11:38:17.933Z",
+                            "event":  "checkpoint.saved",
+                            "step":  0,
+                            "next":  [
+                                         "inspect"
+                                     ],
+                            "findings":  null
+                        },
+                        {
+                            "at":  "2026-12-20T11:38:17.944Z",
+                            "event":  "checkpoint.saved",
+                            "step":  1,
+                            "next":  [
+                                         "triage"
+                                     ],
+                            "findings":  null
+                        },
+                        {
+                            "at":  "2026-12-20T11:38:23.563Z",
+                            "event":  "checkpoint.saved",
+                            "step":  2,
+                            "next":  [
+                                         "brief"
+                                     ],
+                            "findings":  null
+                        },
+                        {
+                            "at":  "2026-12-20T11:38:23.7940751Z",
+                            "event":  "test.process_killed",
+                            "step":  null,
+                            "next":  null,
+                            "findings":  null
+                        },
+                        {
+                            "at":  "2026-12-20T11:38:26.459Z",
+                            "event":  "run.resumed",
+                            "step":  null,
+                            "next":  [
+                                         "brief"
+                                     ],
+                            "findings":  null
+                        },
+                        {
+                            "at":  "2026-12-20T11:38:34.017Z",
+                            "event":  "checkpoint.saved",
+                            "step":  3,
+                            "next":  [
+                                         "final"
+                                     ],
+                            "findings":  null
+                        },
+                        {
+                            "at":  "2026-12-20T11:38:34.023Z",
+                            "event":  "run.completed",
+                            "step":  null,
+                            "next":  null,
+                            "findings":  5
+                        }
+                    ]
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift Trace Crew</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#101421;color:#eef2ff;font:16px/1.55 system-ui}
+  main{max-width:920px;margin:auto;padding:clamp(20px,5vw,56px)}h1{font-size:clamp(2rem,6vw,4rem);line-height:1;margin:0}
+  h2{font-size:1.15rem;margin-top:0}p{color:#bec8e3}.actions,.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:20px 0}
+  section{padding:20px;background:#1a2033;border:1px solid #35405a;border-radius:12px}
+  button{font:inherit;font-weight:650;padding:10px 16px;border:0;border-radius:7px;background:#b7f4da;color:#10271f;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:3px solid white;outline-offset:3px}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#ccf7e5}#events{max-height:340px;overflow:auto;padding-left:22px}
+  li{margin:.35em 0}#status{font-weight:650;color:#b7f4da}
+  a{color:#b7f4da} .stages{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+  .stages li{padding:5px 12px;border:1px solid #53617f;border-radius:20px;color:#bec8e3}
+  .stages li[data-done]{color:#10271f;background:#b7f4da;border-color:#b7f4da}
+  .controls{display:flex;gap:12px;flex-wrap:wrap} #runtime{font-family:monospace}
+</style>
+<main>
+  <h1>Night Shift Trace Crew</h1>
+  <p>Watch Omega hand an allowlisted TypeScript issue to offline Tirion, check the candidate, and apply it to a disposable fixture.</p>
+  <p><strong>Live demo</strong> · Qwen4 runs locally via llama.cpp. The overnight logs below come from separate Ollama runs.</p>
+  <div class="actions">
+    <section><h2>Repair a fixture</h2><p>Delegate an allowlisted TypeScript correction and validate the candidate.</p><button data-case="repair">Run repair</button></section>
+    <section><h2>Review a fixture</h2><p>Check how the runner handles a case outside the repair policy.</p><button data-case="review">Run review</button></section>
+    <section><h2>Pull the plug</h2><p>Wait for the validated checkpoint, stop the worker, then restart from the saved candidate.</p><button data-case="recovery">Start recovery test</button></section>
+  </div>
+  <p id="status" role="status">Ready</p>
+  <p id="runtime"></p>
+  <p id="decision">Choose a scenario to see the runner's next action.</p>
+  <ol class="stages" aria-label="Repair stages">
+    <li data-stage="issue.detected">1. Detect</li><li data-stage="issue.attempting">2. Delegate</li>
+    <li data-stage="repair.assertions_passed">3. Check behavior</li><li data-stage="issue.validated">4. Save candidate</li>
+    <li data-stage="issue.applied">5. Apply</li>
+  </ol>
+  <div class="controls"><button id="cut" hidden>Stop worker</button><button id="resume" hidden>Restart from checkpoint</button></div>
+  <div class="panels">
+    <section><h2>Activity</h2><ol id="events"></ol></section>
+    <section><h2>Checks</h2><pre id="checks">Waiting for a run.</pre></section>
+  </div>
+  <section><h2>Applied diff</h2><pre id="diff">No change applied.</pre></section>
+  <p>Separate overnight evidence:
+    <a href="https://github.com/AlessandroFlati/night-shift-trace-crew/blob/evidence/overnight-run-log/runs/overnight-dec21/events.jsonl">Six-hour log</a> ·
+    <a href="https://github.com/AlessandroFlati/night-shift-trace-crew/blob/evidence/overnight-run-log/runs/afk-live-20261221045417/morning-report.md">Morning handover</a> ·
+    <a href="https://sonarcloud.io/dashboard?id=AlessandroFlati_night-shift-trace-crew&amp;branch=main">SonarQube main</a>
+  </p>
+</main>
+<script>
+  const buttons = [...document.querySelectorAll('button[data-case]')];
+  const cut = document.querySelector('#cut');
+  const resume = document.querySelector('#resume');
+  const runtime = document.querySelector('#runtime');
+  const decision = document.querySelector('#decision');
+  const stages = [...document.querySelectorAll('[data-stage]')];
+  const status = document.querySelector('#status');
+  const events = document.querySelector('#events');
+  const checks = document.querySelector('#checks');
+  const diff = document.querySelector('#diff');
+  const labels = {
+    'afk.started': 'Runner started', 'issue.detected': 'Eligible issue detected',
+    'issue.attempting': 'Delegated to Tirion', 'issue.refused': 'Outside the repair allowlist',
+    'repair.route': 'Inference route', 'repair.assertions_passed': 'Behavior checks passed',
+    'issue.validated': 'Candidate verified', 'issue.applied': 'Applied to disposable fixture',
+    'issue.failed': 'Repair failed', 'repair.receipt_rejected': 'Worker result rejected',
+    'afk.awaiting_restart': 'Validated candidate saved; worker waiting before apply',
+    'demo.process_terminated': 'Worker process terminated',
+    'afk.resumed': 'Runner restarted from disk',
+    'resources.breach': 'Resource ceiling reached',
+    'resources.telemetry_failed': 'Resource telemetry unavailable'
+  };
+  async function poll(id) {
+    const response = await fetch('/api/runs/' + id);
+    const run = await response.json();
+    if (!response.ok) throw Error(run.error);
+    const visible = run.events.filter(event => labels[event.event]);
+    stages.forEach(stage => stage.toggleAttribute('data-done', visible.some(event => event.event === stage.dataset.stage)));
+    cut.hidden = !run.canCut;
+    resume.hidden = !run.canResume;
+    const route = visible.find(event => event.event === 'repair.route');
+    const attempts = visible.filter(event => event.event === 'issue.attempting').length;
+    runtime.textContent = route
+      ? 'Omega → Tirion → ' + route.model + ' via local llama.cpp · ' + attempts + ' repair attempt(s)'
+      : (run.scenario === 'review' ? 'Policy check · no inference needed' : 'Waiting for an eligible fixture');
+    events.replaceChildren(...visible.map(event => {
+      const row = document.createElement('li');
+      row.textContent = new Date(event.at).toLocaleTimeString() + ' · ' + labels[event.event]
+        + (event.route ? ' · ' + event.route : '');
+      return row;
+    }));
+    const validated = visible.some(event => event.event === 'issue.validated');
+    const refused = visible.some(event => event.event === 'issue.refused');
+    const assertions = visible.filter(event => event.event === 'repair.assertions_passed').at(-1);
+    if (run.canCut) decision.textContent = 'Safe stop point: the checked candidate is on disk. The fixture still has its original contents.';
+    else if (run.canResume) decision.textContent = 'The worker has exited. Restart starts a new process with the same run ID.';
+    else if (refused) decision.textContent = 'Human review required: the fixture is outside the allowlist. It was left unchanged.';
+    else if (run.diff) decision.textContent = visible.some(event => event.event === 'afk.resumed')
+      ? 'Saved candidate applied after restart. Compare the attempt count and the diff below.'
+      : 'The verified candidate is now applied to the disposable fixture.';
+    else if (run.completion || run.exitCode !== undefined) decision.textContent = 'The run ended before a change was applied. See the activity and final status.';
+    else decision.textContent = route ? 'Tirion is proposing the edit. The runner will check it before applying it.' : 'Omega is reading the fixture and checking eligibility.';
+    checks.textContent = refused ? 'Policy: refused\nModel attempts: ' + (run.completion?.attempts ?? 0)
+      : 'Allowed edit: ' + (validated ? 'verified' : 'pending')
+        + '\nParser assertions: ' + (assertions
+          ? assertions.count + ' passed\n• Parses a valid number\n• Blank input returns NaN\n• Invalid input returns NaN'
+          : 'pending');
+    diff.textContent = run.diff || 'No change applied.';
+    const outcome = run.completion?.status === 'live_complete'
+      ? (refused ? 'Review complete · refused by policy' : 'Repair complete')
+      : 'Run stopped';
+    status.textContent = run.canCut ? 'Checkpoint saved. Stop the worker to test recovery.'
+      : run.canResume ? 'Worker terminated. Restart to apply the saved candidate.'
+      : run.completion
+      ? outcome + (run.completion.stopReason ? ' · ' + run.completion.stopReason : '')
+      : run.error || (run.exitCode !== undefined ? 'Runner exited without a receipt.' : 'Running locally · ' + id);
+    if (run.exitCode === undefined) {
+      setTimeout(() => poll(id).catch(showError), 900);
+    } else {
+      status.textContent += ' · Exit ' + (run.exitCode ?? 'interrupted') + ' · ' + id;
+      if (!run.canResume) buttons.forEach(button => button.disabled = false);
+    }
+  }
+  function showError(error) {
+    status.textContent = error.message;
+    buttons.forEach(button => button.disabled = false);
+  }
+  [cut, resume].forEach(button => button.addEventListener('click', async () => {
+    const id = sessionStorage.getItem('night-shift-run');
+    button.hidden = true;
+    try {
+      const response = await fetch('/api/runs/' + id + '/' + button.id, {
+        method: 'POST', headers: { 'X-Night-Shift': 'live' }
+      });
+      if (!response.ok) throw Error((await response.json()).error);
+      if (button === resume) await poll(id);
+    } catch (error) { showError(error); }
+  }));
+  buttons.forEach(button => button.addEventListener('click', async () => {
+    buttons.forEach(item => item.disabled = true);
+    events.replaceChildren();
+    stages.forEach(stage => stage.removeAttribute('data-done'));
+    runtime.textContent = '';
+    decision.textContent = 'Waiting for runner events.';
+    diff.textContent = 'No change applied.';
+    checks.textContent = 'Waiting for runner events.';
+    status.textContent = 'Starting…';
+    try {
+      const response = await fetch('/api/' + button.dataset.case, {
+        method: 'POST', headers: { 'X-Night-Shift': 'live' }
+      });
+      const run = await response.json();
+      if (!response.ok && response.status !== 409) throw Error(run.error);
+      sessionStorage.setItem('night-shift-run', run.id);
+      await poll(run.id);
+    } catch (error) { showError(error); }
+  }));
+  const previous = sessionStorage.getItem('night-shift-run');
+  if (previous) {
+    buttons.forEach(button => button.disabled = true);
+    poll(previous).catch(showError);
+  }
+</script>
+</html>
