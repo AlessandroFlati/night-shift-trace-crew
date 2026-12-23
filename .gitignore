@@ -1,5 +1,11 @@
 node_modules/
-runs/
+runs/*
+!runs/overnight-dec21/
+runs/overnight-dec21/*
+!runs/overnight-dec21/events.jsonl
+!runs/afk-live-20261221045417/
+runs/afk-live-20261221045417/*
+!runs/afk-live-20261221045417/morning-report.md
 .env
 .env.*
 !.env.example

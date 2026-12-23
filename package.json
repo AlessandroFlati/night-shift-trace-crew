@@ -2,6 +2,7 @@
   "name": "night-shift-trace-crew",
   "version": "1.0.0",
   "scripts": {
+    "live": "node src/live-page.ts",
     "test": "node --test test/*.test.ts",
     "start": "node --env-file-if-exists=.env src/main.ts",
     "check": "tsc --noEmit"
